@@ -1,0 +1,25 @@
+{
+  "carteira": [
+    {
+      "ticker": "MSFT",
+      "empresa": "Microsoft",
+      "dataCompra": "2026-03-01",
+      "quantidade": 20,
+      "precoCompra": 320.00
+    },
+    {
+      "ticker": "TSLA",
+      "empresa": "Tesla",
+      "dataCompra": "2026-03-20",
+      "quantidade": 50,
+      "precoCompra": 220.00
+    },
+    {
+      "ticker": "AAPL",
+      "empresa": "Apple",
+      "dataCompra": "2026-02-15",
+      "quantidade": 30,
+      "precoCompra": 185.00
+    }
+  ]
+}

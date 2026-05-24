@@ -1,0 +1,233 @@
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.controls-left {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+
+  &.btn-primary {
+    background: #0f4c81;
+    color: #fff;
+    &:hover { background: #0d3e6a; }
+  }
+
+  &.btn-outline {
+    background: transparent;
+    color: #0f4c81;
+    border: 1.5px solid #0f4c81;
+    &:hover { background: #e8f0fb; }
+  }
+
+  &.btn-refresh {
+    background: #1a7a4a;
+    color: #fff;
+    &:hover { background: #145e39; }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+}
+
+.spinning {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.add-form {
+  background: #f0f6ff;
+  border: 1px solid #b3d0f7;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #0f4c81;
+    font-size: 1rem;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 140px;
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+.form-input {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #c0d4ee;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s;
+  &:focus { border-color: #0f4c81; }
+}
+
+.form-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.portfolio-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #fff;
+
+  thead tr {
+    background: #0f4c81;
+    color: #fff;
+
+    th {
+      padding: 0.85rem 0.9rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+
+      &.num { text-align: right; }
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eef2f8;
+    transition: background 0.1s;
+    &:hover { background: #f5f9ff; }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      color: #1a2a3a;
+
+      &.num { text-align: right; font-variant-numeric: tabular-nums; }
+      &.date-cell { color: #555; font-size: 0.85rem; }
+    }
+  }
+
+  tfoot .total-row {
+    background: #e8f0fb;
+    border-top: 2px solid #0f4c81;
+
+    td {
+      padding: 0.85rem 0.9rem;
+      &.num { text-align: right; font-variant-numeric: tabular-nums; }
+    }
+  }
+}
+
+.ticker-cell {
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  color: #0f4c81 !important;
+  letter-spacing: 0.05em;
+}
+
+.total-col { background: rgba(15, 76, 129, 0.06); }
+.quote-col { background: rgba(26, 122, 74, 0.06); }
+.value-col { background: rgba(26, 122, 74, 0.1); }
+.var-col { background: rgba(26, 122, 74, 0.06); }
+
+.variacao-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.82rem;
+
+  &.positive { color: #145e39; background: #d4f0e2; }
+  &.negative { color: #8b1a1a; background: #fde0e0; }
+  &.neutral { color: #333; background: #ebebeb; }
+}
+
+.loading-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  border-top-color: #0f4c81;
+  animation: spin 0.7s linear infinite;
+}
+
+.error-badge {
+  color: #8b5e00;
+  font-size: 0.82rem;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  &:hover { color: #c0392b; background: #fde0e0; }
+}
+
+.action-col { width: 40px; }
+
+.empty-state {
+  text-align: center;
+  color: #888;
+  padding: 2rem !important;
+  font-style: italic;
+}
+
+.api-note {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #8b5e00;
+  background: #fff8e0;
+  border: 1px solid #f0cc6e;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  code { font-size: 0.78rem; }
+}

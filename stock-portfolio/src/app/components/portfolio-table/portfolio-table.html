@@ -1,0 +1,127 @@
+<div class="controls">
+  <div class="controls-left">
+    <button class="btn btn-primary" (click)="showAddForm = !showAddForm">
+      <span>+</span> Adicionar Ação
+    </button>
+    <label class="btn btn-outline">
+      <span>📂</span> Carregar JSON
+      <input type="file" accept=".json" (change)="onFileChange($event)" style="display:none">
+    </label>
+    <button class="btn btn-outline" (click)="exportJson()">
+      <span>💾</span> Exportar JSON
+    </button>
+  </div>
+  <button class="btn btn-refresh" (click)="refreshAll()" [disabled]="loadingAll">
+    <span [class.spinning]="loadingAll">⟳</span> Atualizar Cotações
+  </button>
+</div>
+
+@if (showAddForm) {
+  <div class="add-form">
+    <h3>Nova Posição</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ticker</label>
+        <input [(ngModel)]="newStock.ticker" placeholder="ex: AAPL" class="form-input" style="text-transform:uppercase">
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input [(ngModel)]="newStock.empresa" placeholder="ex: Apple Inc." class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Data de Compra</label>
+        <input type="date" [(ngModel)]="newStock.dataCompra" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Quantidade</label>
+        <input type="number" [(ngModel)]="newStock.quantidade" min="1" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Preço de Compra (USD)</label>
+        <input type="number" [(ngModel)]="newStock.precoCompra" min="0" step="0.01" class="form-input">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="addStock()">Adicionar</button>
+      <button class="btn btn-outline" (click)="showAddForm = false">Cancelar</button>
+    </div>
+  </div>
+}
+
+<div class="table-wrapper">
+  <table class="portfolio-table">
+    <thead>
+      <tr>
+        <th>Ticker</th>
+        <th>Empresa</th>
+        <th>Data Compra</th>
+        <th class="num">QT</th>
+        <th class="num">PU (USD)</th>
+        <th class="num total-col">Total</th>
+        <th class="num quote-col">Cotação Atual</th>
+        <th class="num value-col">Valor</th>
+        <th class="num var-col">Variação</th>
+        <th class="action-col"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.ticker) {
+        <tr>
+          <td class="ticker-cell">{{ row.ticker }}</td>
+          <td>{{ row.empresa }}</td>
+          <td class="date-cell">{{ row.dataCompra | date:'dd/MM/yyyy' }}</td>
+          <td class="num">{{ row.quantidade }}</td>
+          <td class="num">{{ row.precoCompra | number:'1.2-2' }}</td>
+          <td class="num total-col">{{ row.total | number:'1.2-2' }}</td>
+          <td class="num quote-col">
+            @if (row.loading) {
+              <span class="loading-dot"></span>
+            } @else if (row.error) {
+              <span class="error-badge" title="API indisponível – a usar preço de compra">{{ row.cotacaoAtual | number:'1.2-2' }} *</span>
+            } @else {
+              {{ row.cotacaoAtual | number:'1.2-2' }}
+            }
+          </td>
+          <td class="num value-col">{{ row.valor | number:'1.2-2' }}</td>
+          <td class="num var-col">
+            @if (!row.loading && row.variacao !== null) {
+              <span class="variacao-badge" [class]="variacaoClass(row.variacao)">
+                {{ variacaoSymbol(row.variacao) }} {{ row.variacao | number:'1.2-2' }}%
+              </span>
+            }
+          </td>
+          <td class="action-col">
+            <button class="remove-btn" (click)="removeRow($index)" title="Remover">✕</button>
+          </td>
+        </tr>
+      }
+      @empty {
+        <tr>
+          <td colspan="10" class="empty-state">
+            Nenhuma ação na carteira. Adicione uma posição ou carregue um ficheiro JSON.
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr class="total-row">
+        <td colspan="3"><strong>TOTAL</strong></td>
+        <td class="num"></td>
+        <td class="num"></td>
+        <td class="num total-col"><strong>{{ totalCompra | number:'1.2-2' }}</strong></td>
+        <td class="num quote-col"></td>
+        <td class="num value-col"><strong>{{ totalValor | number:'1.2-2' }}</strong></td>
+        <td class="num var-col">
+          <span class="variacao-badge" [class]="variacaoClass(totalVariacao)">
+            {{ variacaoSymbol(totalVariacao) }} {{ totalVariacao | number:'1.2-2' }}%
+          </span>
+        </td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+@if (rows.some(r => r.error)) {
+  <p class="api-note">* Cotação em tempo real indisponível (chave API demo). A usar o preço de compra para demonstração. Substitua a API key em <code>stock.service.ts</code>.</p>
+}
